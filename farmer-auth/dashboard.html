@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Crop Dashboard / உழவர் தகவல் பலகை</title>
+    <meta name="description" content="Central Hub for Farmers">
+
+    <!-- Modern Font: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <div class="bg-overlay" style="opacity: 0.9;"></div>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>CROP<span>SMART</span></h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text" data-i18n="nav_dashboard">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-text" data-i18n="nav_profile">Profile</span>
+                </a>
+                <a href="login.html" class="nav-item logout">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text" data-i18n="nav_logout">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div>
+                    <h1 id="dashboardUser" class="greeting">Loading...</h1>
+                    <p class="date-display" id="dateDisplay"></p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" title="Notifications">🔔</button>
+                    <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
+                </div>
+            </header>
+
+            <!-- 9 Core Modules Grid -->
+            <div class="modules-grid">
+
+                <!-- Module 1: Weather & Alerts -->
+                <div class="module-card weather-module">
+                    <div class="module-header">
+                        <h3 data-i18n="mod1_title">1. Weather & Alerts</h3>
+                        <span class="module-icon">🌤️</span>
+                    </div>
+                    <div class="module-body">
+                        <div class="weather-current">
+                            <div class="temp-display">
+                                <h2 id="weatherTemp">--°C</h2>
+                                <p id="weatherCondition">Loading...</p>
+                            </div>
+                            <div class="weather-icon">
+                                🌡️
+                            </div>
+                        </div>
+
+                        <!-- Smart Alert Box -->
+                        <div id="weatherAlert" class="smart-alert hidden">
+                            <!-- Alert content injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2: Smart Crop Selection -->
+                <div class="module-card crop-module">
+                    <div class="module-header">
+                        <h3 data-i18n="mod2_title">2. Smart Crop Selection</h3>
+                        <span class="module-icon">🌱</span>
+                    </div>
+                    <div class="module-body">
+                        <form id="cropForm" class="mini-form">
+                            <select id="cropSeason" required>
+                                <option value="" disabled selected data-i18n="lbl_season">Season (பருவம்)</option>
+                                <option value="kharif">Kharif / Monsoon</option>
+                                <option value="rabi">Rabi / Winter</option>
+                                <option value="zaid">Zaid / Summer</option>
+                            </select>
+                            <select id="cropSoil" required>
+                                <option value="" disabled selected data-i18n="lbl_soil">Soil Type (மண் வகை)</option>
+                                <option value="alluvial">Alluvial (வண்டல் மண்)</option>
+                                <option value="black">Black (கரிசல் மண்)</option>
+                                <option value="red">Red (செம்மண்)</option>
+                            </select>
+                            <select id="cropWater" required>
+                                <option value="" disabled selected data-i18n="lbl_water">Water Availability</option>
+                                <option value="high">High (High Rainfall/Irrigated)</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low (Dry/Rainfed)</option>
+                            </select>
+                            <button type="submit" class="mini-btn" data-i18n="btn_recommend">Get Recommendation</button>
+                        </form>
+                        <div id="cropResult" class="crop-result hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Module 3: Fertilizer Calculator -->
+                <div class="module-card fertilizer-module">
+                    <div class="module-header">
+                        <h3 data-i18n="mod3_title">3. Fertilizer Calculator</h3>
+                        <span class="module-icon">🧪</span>
+                    </div>
+                    <div class="module-body">
+                        <form id="fertForm" class="mini-form">
+                            <select id="fertCrop" required>
+                                <option value="" disabled selected data-i18n="lbl_select_crop">Select Crop (பயிர்)
+                                </option>
+                                <option value="paddy">Paddy / Rice (நெல்)</option>
+                                <option value="wheat">Wheat (கோதுமை)</option>
+                                <option value="cotton">Cotton (பருத்தி)</option>
+                            </select>
+
+                            <div style="display: flex; gap: 10px;">
+                                <input type="number" id="fertArea" placeholder="Area" min="0.1" step="0.1" required
+                                    style="width: 60%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; color: white; padding: 10px; outline: none;">
+                                <select id="fertUnit" required style="width: 40%;">
+                                    <option value="acre">Acres</option>
+                                    <option value="hectare">Hectares</option>
+                                </select>
+                            </div>
+
+                            <select id="fertStage" required>
+                                <option value="" disabled selected data-i18n="lbl_growth_stage">Growth Stage (வளர்ச்சி
+                                    நிலை)</option>
+                                <option value="basal">Basal / Pre-sowing (அடித்தளம்)</option>
+                                <option value="vegetative">Vegetative (வளர்ச்சிப் பருவம்)</option>
+                                <option value="flowering">Flowering (பூக்கும் பருவம்)</option>
+                            </select>
+                            <button type="submit" class="mini-btn" data-i18n="btn_calc_npk">Calculate N-P-K</button>
+                        </form>
+                        <div id="fertResult" class="crop-result hidden"
+                            style="background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.3);"></div>
+                    </div>
+                </div>
+
+                <!-- Module 4: Plant Health Doctor (AI Camera) -->
+                <div class="module-card health-module">
+                    <div class="module-header">
+                        <h3 data-i18n="mod4_title">4. Plant Health AI</h3>
+                        <span class="module-icon">📸</span>
+                    </div>
+                    <div class="module-body align-center" id="healthUploadView">
+                        <div class="upload-area" id="healthUploadArea"
+                            onclick="document.getElementById('plantImage').click()"
+                            style="width: 100%; border: 2px dashed rgba(16,185,129,0.5); border-radius: 12px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.3s; background: rgba(16,185,129,0.05);">
+                            <span style="font-size: 2rem; display: block; margin-bottom: 10px;">🍃</span>
+                            <p style="font-size: 0.95rem; color: var(--text-main); font-weight: 500;"
+                                data-i18n="txt_tap_scan">Tap to Scan Plant
+                            </p>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;"
+                                data-i18n="txt_upload_leaf">Upload a leaf photo
+                                for <br> AI Disease Detection</p>
+                            <input type="file" id="plantImage" accept="image/*" class="hidden">
+                        </div>
+                    </div>
+
+                    <!-- Result View (Hidden initially) -->
+                    <div id="healthResultView" class="module-body hidden" style="flex-direction: column;">
+                        <!-- Content injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Module 5: Smart Water Guide (Irrigation Logic) -->
+                <div class="module-card water-module">
+                    <div class="module-header" style="margin-bottom: 10px;">
+                        <h3 data-i18n="mod5_title">5. Smart Water Guide</h3>
+                        <span class="module-icon">💧</span>
+                    </div>
+
+                    <div class="module-body" style="flex-direction: column;">
+
+                        <!-- Form Inputs -->
+                        <form id="waterGuideForm" style="display: flex; flex-direction: column; gap: 8px;">
+                            <div style="display: flex; gap: 8px;">
+                                <select id="waterCrop"
+                                    style="flex: 1; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                                    <option value="" disabled selected style="color: black;" data-i18n="lbl_crop_type">
+                                        Crop Type</option>
+                                    <option value="Paddy" style="color: black;">Paddy (Rice)</option>
+                                    <option value="Cotton" style="color: black;">Cotton</option>
+                                    <option value="Tomato" style="color: black;">Tomato</option>
+                                </select>
+                                <select id="waterSoil"
+                                    style="flex: 1; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                                    <option value="" disabled selected style="color: black;" data-i18n="lbl_soil">Soil
+                                        Type</option>
+                                    <option value="Alluvial" style="color: black;">Alluvial (High Retention)</option>
+                                    <option value="Black" style="color: black;">Black Soil</option>
+                                    <option value="Red" style="color: black;">Red/Sandy (Fast Drain)</option>
+                                </select>
+                            </div>
+
+                            <div style="display: flex; gap: 8px;">
+                                <select id="waterMethod"
+                                    style="flex: 1; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                                    <option value="" disabled selected style="color: black;"
+                                        data-i18n="lbl_irrigation_method">Irrigation Method</option>
+                                    <option value="Drip" style="color: black;">Drip Irrigation</option>
+                                    <option value="Sprinkler" style="color: black;">Sprinkler System</option>
+                                    <option value="Flood" style="color: black;">Flood/Furrow</option>
+                                </select>
+                            </div>
+
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.2); padding: 8px 12px; border-radius: 6px;">
+                                <span style="font-size:0.85rem;" data-i18n="lbl_rain_forecast">Is rain forecast
+                                    soon?</span>
+                                <label class="switch" style="transform: scale(0.8);">
+                                    <input type="checkbox" id="rainForecastToggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn" style="width: 100%; padding: 8px; margin-top: 5px;"
+                                data-i18n="btn_generate_schedule">Generate Schedule</button>
+                        </form>
+
+                        <!-- Results View (Hidden initially) -->
+                        <div id="waterResultView" class="hidden"
+                            style="margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;">
+
+                            <!-- Scenario Output (A or B) -->
+                            <div id="waterScenarioCard"
+                                style="padding: 10px; border-radius: 8px; margin-bottom: 12px; text-align: center;">
+                                <!-- Injected via JS -->
+                            </div>
+
+                            <!-- 3 Day Table -->
+                            <table
+                                style="width: 100%; font-size: 0.75rem; border-collapse: separate; border-spacing: 0; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden;">
+                                <thead style="background: rgba(255,255,255,0.05);">
+                                    <tr>
+                                        <th
+                                            style="padding: 6px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                            Day</th>
+                                        <th
+                                            style="padding: 6px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                            Water (Liters)</th>
+                                        <th
+                                            style="padding: 6px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                            Reason</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="waterTableBody">
+                                    <!-- Rows injected via JS -->
+                                </tbody>
+                            </table>
+
+                            <button id="resetWaterBtn"
+                                style="width: 100%; background: transparent; border: none; color: #94a3b8; font-size: 0.8rem; margin-top: 10px; cursor: pointer; text-decoration: underline;">Change
+                                Inputs</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Module 6: Live Mandi Prices -->
+                <div class="module-card">
+                    <div class="module-header" style="margin-bottom: 15px;">
+                        <h3 data-i18n="mod6_title">6. Live Mandi Prices</h3>
+                        <span class="module-icon">📈</span>
+                    </div>
+                    <div class="module-body" style="flex-direction: column; gap: 10px;">
+                        <form id="mandiForm" style="display: flex; flex-direction: column; gap: 8px;">
+                            <select id="mandiCrop" required
+                                style="width: 100%; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                                <option value="" disabled selected style="color: black;" data-i18n="lbl_select_crop">
+                                    Select Crop (பயிர்)</option>
+                                <option value="Paddy" style="color: black;">🌾 Paddy (Rice)</option>
+                                <option value="Wheat" style="color: black;">🍞 Wheat</option>
+                                <option value="Cotton" style="color: black;">☁️ Cotton</option>
+                                <option value="Tomato" style="color: black;">🍅 Tomato</option>
+                            </select>
+                            <select id="mandiDistrict" required
+                                style="width: 100%; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                                <option value="" disabled selected style="color: black;" data-i18n="lbl_nearby_mandi">
+                                    Nearby Mandi/District</option>
+                                <option value="Madurai" style="color: black;">Madurai</option>
+                                <option value="Trichy" style="color: black;">Trichy</option>
+                                <option value="Coimbatore" style="color: black;">Coimbatore</option>
+                                <option value="Salem" style="color: black;">Salem</option>
+                            </select>
+                            <button type="submit" class="mini-btn" style="width: 100%; margin-top: 5px;"
+                                data-i18n="btn_check_prices">Check
+                                Prices</button>
+                        </form>
+
+                        <div id="mandiResultView" class="hidden" style="margin-top: 5px;">
+                            <div
+                                style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; border-left: 3px solid #3b82f6; margin-bottom: 8px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span style="font-size: 0.8rem; color: #94a3b8;">Modal Price (Avg)</span>
+                                    <strong id="mandiModal" style="color: #60a5fa;">₹2,200/q</strong>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #cbd5e1;">
+                                    <span>Min: <b id="mandiMin" style="color: #f1f5f9;">₹2,100</b></span>
+                                    <span>Max: <b id="mandiMax" style="color: #f1f5f9;">₹2,400</b></span>
+                                </div>
+                                <div style="margin-top: 5px; font-size: 0.8rem;">
+                                    Trend: <strong id="mandiTrend" style="color: #10b981;">▲ +2.4%</strong> (24h)
+                                </div>
+                            </div>
+
+                            <div
+                                style="background: rgba(16, 185, 129, 0.1); padding: 10px; border-radius: 8px; border-left: 3px solid #10b981;">
+                                <strong
+                                    style="font-size: 0.8rem; color: #6ee7b7; display: block; margin-bottom: 3px;">💡
+                                    Recommendation:</strong>
+                                <span id="mandiRecommendation"
+                                    style="font-size: 0.75rem; color: #e2e8f0; line-height: 1.4;">
+                                    Sell at Trichy Mandi (+40km) for a higher premium of ₹2,500/q.
+                                </span>
+                            </div>
+
+                            <button id="resetMandiBtn"
+                                style="width: 100%; background: transparent; border: none; color: #94a3b8; font-size: 0.8rem; margin-top: 10px; cursor: pointer; text-decoration: underline;">Check
+                                Another Market</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 7: Yield Predictor -->
+                <div class="module-card">
+                    <div class="module-header" style="margin-bottom: 10px;">
+                        <h3 data-i18n="mod7_title">7. Yield Predictor</h3>
+                        <span class="module-icon">🌾</span>
+                    </div>
+                    <div class="module-body" style="flex-direction: column;">
+                        <!-- Form Inputs -->
+                        <form id="yieldForm" style="display: flex; flex-direction: column; gap: 8px;">
+                            <select id="yieldCrop" required
+                                style="width: 100%; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                                <option value="" disabled selected style="color: black;">Select Crop (பயிர்)</option>
+                                <option value="Paddy" style="color: black;">Paddy (Rice)</option>
+                                <option value="Wheat" style="color: black;">Wheat</option>
+                                <option value="Cotton" style="color: black;">Cotton</option>
+                            </select>
+
+                            <div style="display: flex; gap: 8px;">
+                                <input type="number" id="yieldArea" placeholder="Area" min="0.1" step="0.1" required
+                                    style="flex: 1; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1); outline: none;">
+                                <select id="yieldUnit" required
+                                    style="flex: 1; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                                    <option value="acre" style="color: black;">Acres</option>
+                                    <option value="hectare" style="color: black;">Hectares</option>
+                                </select>
+                            </div>
+
+                            <select id="yieldCondition" required
+                                style="width: 100%; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                                <option value="" disabled selected style="color: black;"
+                                    data-i18n="lbl_current_condition">Current Condition</option>
+                                <option value="excellent" style="color: black;">Excellent (Pest-Free)</option>
+                                <option value="good" style="color: black;">Good (Minor Issues)</option>
+                                <option value="poor" style="color: black;">Poor (High Stress/Disease)</option>
+                            </select>
+
+                            <select id="yieldRainfall" required
+                                style="width: 100%; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                                <option value="" disabled selected style="color: black;"
+                                    data-i18n="lbl_rainfall_status">Rainfall Status</option>
+                                <option value="excess" style="color: black;">Excess / Flooded</option>
+                                <option value="normal" style="color: black;">Normal / Expected</option>
+                                <option value="deficit" style="color: black;">Deficit / Drought</option>
+                            </select>
+
+                            <button type="submit" class="mini-btn" style="width: 100%; margin-top: 5px;"
+                                data-i18n="btn_predict_yield">Predict
+                                Yield</button>
+                        </form>
+
+                        <!-- Results View -->
+                        <div id="yieldResultView" class="hidden" style="margin-top: 5px;">
+                            <div
+                                style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; text-align: center; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 10px;">
+                                <h4
+                                    style="font-size: 0.85rem; color: #94a3b8; font-weight: normal; margin-bottom: 5px;">
+                                    Estimated Total Harvest</h4>
+                                <strong id="yieldTotalText" style="font-size: 1.5rem; color: #10b981;">0 Bags</strong>
+                                <p id="yieldPerAcreText" style="font-size: 0.8rem; color: #cbd5e1; margin-top: 5px;">(~0
+                                    Bags per Acre)</p>
+                            </div>
+
+                            <div id="yieldWarningBox"
+                                style="background: rgba(239, 68, 68, 0.1); padding: 10px; border-radius: 8px; border-left: 3px solid #ef4444; margin-bottom: 10px; display: none;">
+                                <strong
+                                    style="font-size: 0.8rem; color: #f87171; display: block; margin-bottom: 3px;">⚠️
+                                    Yield Risk Detected:</strong>
+                                <span id="yieldWarningText"
+                                    style="font-size: 0.75rem; color: #fca5a5; line-height: 1.4;"></span>
+                            </div>
+
+                            <button id="resetYieldBtn"
+                                style="width: 100%; background: transparent; border: none; color: #94a3b8; font-size: 0.8rem; margin-top: 5px; cursor: pointer; text-decoration: underline;">Calculate
+                                Another</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 8: Govt Schemes & News -->
+                <div class="module-card">
+                    <div class="module-header" style="margin-bottom: 15px;">
+                        <h3 data-i18n="mod8_title">8. Govt Schemes & News</h3>
+                        <span class="module-icon">🏛️</span>
+                    </div>
+                    <div class="module-body" style="flex-direction: column;">
+
+                        <!-- Form Inputs -->
+                        <form id="schemesForm"
+                            style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;">
+                            <select id="schemeState" required
+                                style="width: 100%; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                                <option value="" disabled selected style="color: black;" data-i18n="lbl_state">Select
+                                    State</option>
+                                <option value="TamilNadu" style="color: black;">Tamil Nadu</option>
+                                <option value="Punjab" style="color: black;">Punjab</option>
+                                <option value="Maharashtra" style="color: black;">Maharashtra</option>
+                            </select>
+
+                            <select id="schemeFarmerType" required
+                                style="width: 100%; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                                <option value="" disabled selected style="color: black;" data-i18n="lbl_farmer_type">
+                                    Farmer Type</option>
+                                <option value="small" style="color: black;">Small (< 2 acres)</option>
+                                <option value="marginal" style="color: black;">Marginal (2 - 5 acres)</option>
+                                <option value="large" style="color: black;">Large (> 5 acres)</option>
+                            </select>
+
+                            <select id="schemeCropCategory" required
+                                style="width: 100%; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                                <option value="" disabled selected style="color: black;" data-i18n="lbl_crop_category">
+                                    Crop Category</option>
+                                <option value="foodgrains" style="color: black;">Foodgrains (Paddy, Wheat)</option>
+                                <option value="cashcrops" style="color: black;">Cash Crops (Cotton, Sugarcane)</option>
+                                <option value="horticulture" style="color: black;">Horticulture (Fruits, Veg)</option>
+                            </select>
+
+                            <button type="submit" class="mini-btn" style="width: 100%; margin-top: 5px;"
+                                data-i18n="btn_find_schemes">Find
+                                Schemes</button>
+                        </form>
+
+                        <!-- Results View -->
+                        <div id="schemesResultView" class="hidden"
+                            style="display: flex; flex-direction: column; gap: 10px;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                                <h4 style="font-size: 0.9rem; color: #60a5fa; margin: 0;">Top Schemes</h4>
+                                <span id="schemesCount"
+                                    style="font-size: 0.75rem; background: rgba(59,130,246,0.2); color: #93c5fd; padding: 2px 8px; border-radius: 12px;">3
+                                    Found</span>
+                            </div>
+
+                            <div id="schemesList" style="display: flex; flex-direction: column; gap: 8px;">
+                                <!-- Injected via JS -->
+                            </div>
+
+                            <h4
+                                style="font-size: 0.9rem; color: #10b981; margin-top: 10px; margin-bottom: 5px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;">
+                                📰 Latest Agri News</h4>
+                            <div id="newsList" style="display: flex; flex-direction: column; gap: 8px;">
+                                <!-- Injected via JS -->
+                            </div>
+
+                            <button id="resetSchemesBtn"
+                                style="width: 100%; background: transparent; border: none; color: #94a3b8; font-size: 0.8rem; margin-top: 10px; cursor: pointer; text-decoration: underline;">Change
+                                Profile</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Module 9: AI Voice Assistant -->
+                <div class="module-card">
+                    <div class="module-header" style="margin-bottom: 10px;">
+                        <h3 data-i18n="mod9_title">9. AI Voice Assistant</h3>
+                        <span class="module-icon">🎙️</span>
+                    </div>
+                    <div class="module-body"
+                        style="flex-direction: column; align-items: center; justify-content: center; min-height: 180px; text-align: center;">
+
+                        <!-- Initial / Recording State -->
+                        <div id="voiceInputView"
+                            style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+                            <button id="micBtn"
+                                style="width: 70px; height: 70px; border-radius: 50%; background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; font-size: 2rem; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                                🎤
+                            </button>
+                            <p id="micStatusText" style="font-size: 0.9rem; color: #94a3b8; margin: 0;"
+                                data-i18n="txt_tap_ask">Tap to ask a
+                                farming question</p>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 5px;"
+                                data-i18n="txt_eg_aphids">(e.g., "How to get
+                                rid of aphids?")</p>
+                        </div>
+
+                        <!-- Result View -->
+                        <div id="voiceResultView" class="hidden"
+                            style="width: 100%; display: flex; flex-direction: column;">
+                            <div
+                                style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; margin-bottom: 10px; text-align: left; border-left: 2px solid #3b82f6;">
+                                <strong style="font-size: 0.75rem; color: #93c5fd;">You asked:</strong>
+                                <p id="voiceUserText"
+                                    style="font-size: 0.85rem; color: #e2e8f0; margin-top: 3px; font-style: italic;">
+                                    "..."</p>
+                            </div>
+
+                            <div
+                                style="background: rgba(16, 185, 129, 0.1); padding: 12px; border-radius: 8px; text-align: left; border-left: 3px solid #10b981; margin-bottom: 15px;">
+                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px;">
+                                    <span style="font-size: 1.2rem;">🤖</span>
+                                    <strong style="font-size: 0.85rem; color: #6ee7b7;">AI response:</strong>
+                                    <button id="playAudioBtn" title="Listen again"
+                                        style="margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1rem; opacity: 0.7;">🔊</button>
+                                </div>
+                                <p id="voiceAiText"
+                                    style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.5; margin: 0;"></p>
+                            </div>
+
+                            <button id="resetVoiceBtn" class="mini-btn"
+                                style="width: 100%; background: transparent; border: 1px solid rgba(255,255,255,0.2);">Ask
+                                Another Question</button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="hidden"
+        style="position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; display: flex; align-items: center; justify-content: center;">
+        <div class="module-card" style="width: 90%; max-width: 400px; padding: 25px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 data-i18n="settings_title">Global Settings</h3>
+                <span id="closeSettings" style="cursor: pointer; font-size: 1.2rem;">✖️</span>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <h4 data-i18n="settings_profile" style="color: #60a5fa; margin-bottom: 10px; font-size: 0.9rem;">Profile
+                    Info</h4>
+                <input type="text" placeholder="Farmer Name" value="Ramanathan"
+                    style="width: 100%; padding: 10px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 10px;">
+                <input type="text" placeholder="Location" value="Madurai, Tamil Nadu"
+                    style="width: 100%; padding: 10px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 10px;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <h4 data-i18n="settings_localization" style="color: #10b981; margin-bottom: 10px; font-size: 0.9rem;">
+                    Localization</h4>
+                <label data-i18n="settings_language"
+                    style="display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 5px;">App Language</label>
+                <select id="languageSelect"
+                    style="width: 100%; padding: 10px; border-radius: 6px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                    <option value="english" style="color: black;" selected>English</option>
+                    <option value="tamil" style="color: black;">தமிழ் (Tamil)</option>
+                    <option value="hindi" style="color: black;">हिंदी (Hindi)</option>
+                </select>
+            </div>
+
+            <button id="saveSettingsBtn" class="btn" style="width: 100%; padding: 12px;"
+                data-i18n="btn_save_settings">Save Settings</button>
+        </div>
+    </div>
+
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Set today's date dynamically
+        document.getElementById('dateDisplay').innerText = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    </script>
+</body>
+
+</html>

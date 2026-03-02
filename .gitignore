@@ -1,0 +1,32 @@
+# Python Environment
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# MacOS
+.DS_Store
+
+# Machine Learning Models and Datasets
+*.h5
+*.hdf5
+*.keras
+models/
+datasets/
+data/
+
+# User Uploads
+farmer-auth/uploads/
+
+# IDEs
+.idea/
+.vscode/
+
+# Ignore large downloaded zip files or archives
+*.zip
+*.rar
+*.tar.gz
+archive/
+"archive (1)"/
