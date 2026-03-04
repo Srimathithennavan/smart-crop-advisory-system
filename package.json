@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "acorn": "^8.16.0",
+    "acorn-loose": "^8.5.2",
+    "acorn-walk": "^8.3.5",
+    "esprima": "^4.0.1"
+  }
+}

@@ -4,15 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farmer Register / உழவர் பதிவு</title>
+    <title>Farmer Register</title>
     <meta name="description"
         content="Entry point for the farmer's journey. Register and select your preferred language.">
 
-    <!-- Modern Font: Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -22,76 +20,72 @@
     <main class="auth-container">
         <div class="auth-card">
             <div class="auth-header">
-                <h1>Farmer Register</h1>
-                <p>உழவர் பதிவு / किसान पंजीकरण</p>
+                <h1 data-i18n="auth_reg_title">Farmer Register</h1>
+                <p data-i18n="auth_reg_subtitle">Farmer Registration</p>
             </div>
 
-            <form id="registerForm" class="auth-form">
+            <form id="registerForm" class="auth-form" autocomplete="off">
 
                 <div class="input-group">
-                    <label for="username">Username / பயனர் பெயர்</label>
-                    <input type="text" id="username" name="username" placeholder="Enter your full name" required>
+                    <label for="username" data-i18n="auth_lbl_username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your full name"
+                        autocomplete="off" required>
                 </div>
 
                 <div class="input-group">
-                    <label for="phone">Phone Number / தொலைபேசி எண்</label>
+                    <label for="phone" data-i18n="auth_lbl_phone">Phone Number</label>
                     <div class="input-with-prefix">
                         <span class="prefix">+91</span>
                         <input type="tel" id="phone" name="phone" placeholder="Enter 10-digit number"
-                            pattern="[0-9]{10}" required>
+                            pattern="[0-9]{10}" autocomplete="off" required>
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label for="location">Location / இடம்</label>
-                    <input type="text" id="location" name="location" placeholder="District / Town (மாவட்டம்/ஊர்)"
+                    <label for="location" data-i18n="auth_lbl_location">Location</label>
+                    <input type="text" id="location" name="location" placeholder="District / Town" autocomplete="off"
                         required>
                 </div>
 
                 <div class="input-group">
-                    <label for="language">App Language / செயலி மொழி</label>
+                    <label for="language" data-i18n="auth_lbl_language">App Language</label>
                     <div class="select-wrapper">
                         <select id="language" name="language" required>
-                            <option value="" disabled selected>Select your preferred language...</option>
+                            <option value="" disabled selected data-i18n="auth_sel_language">Select your preferred
+                                language...</option>
                             <option value="english">English</option>
                             <option value="tamil">Tamil / தமிழ்</option>
                             <option value="thanglish">Thanglish</option>
                             <option value="hindi">Hindi / हिंदी</option>
-                            <option value="punjabi">Punjabi / ਪੰਜਾਬੀ</option>
-                            <option value="telugu">Telugu / తెలుగు</option>
-                            <option value="kannada">Kannada / ಕನ್ನಡ</option>
-                            <option value="malayalam">Malayalam / മലയാളം</option>
-                            <option value="marathi">Marathi / मराठी</option>
-                            <option value="bengali">Bengali / বাংলা</option>
-                            <option value="gujarati">Gujarati / ગુજરાતી</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label for="password">Password / கடவுச்சொல்</label>
-                    <input type="password" id="password" name="password" placeholder="Create a strong password"
+                    <label for="farmer_secret_key" data-i18n="auth_lbl_password">Password</label>
+                    <input type="text" id="farmer_secret_key" name="farmer_secret_key"
+                        placeholder="Create a strong password" style="-webkit-text-security: disc;" autocomplete="off"
                         required>
                 </div>
 
                 <button type="submit" class="register-btn">
-                    <span>Register / பதிவு செய்</span>
+                    <span data-i18n="auth_btn_register">Register</span>
                 </button>
 
                 <div class="auth-footer" style="margin-top: 15px; font-weight: 500;">
-                    <p style="text-align: center; color: var(--text-muted); font-size: 0.95rem;">Already have an
-                        account? <a href="login.html" class="register-link"
+                    <p style="text-align: center; color: var(--text-muted); font-size: 0.95rem;">
+                        <span data-i18n="auth_txt_already">Already have an account?</span>
+                        <a href="login.html" class="register-link" data-i18n="auth_link_login"
                             style="color: var(--primary); text-decoration: none; font-weight: 600; margin-left: 5px;">Login</a>
                     </p>
                 </div>
             </form>
 
-            <div id="successMessage" class="success-message hidden">
-                <!-- Message will be dynamically injected here based on language -->
-            </div>
+            <div id="successMessage" class="success-message hidden"></div>
         </div>
     </main>
 
+    <script src="translations.js"></script>
     <script src="script.js"></script>
 </body>
 

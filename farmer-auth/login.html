@@ -4,14 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farmer Login / உழவர் உள்நுழைவு</title>
+    <title>Farmer Login</title>
     <meta name="description" content="Login to your Smart Crop Dashboard.">
 
-    <!-- Modern Font: Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -21,44 +19,50 @@
     <main class="auth-container">
         <div class="auth-card">
             <div class="auth-header">
-                <h1 id="loginTitle">Farmer Login</h1>
-                <p id="loginSubtitle">உழவர் உள்நுழைவு / किसान लॉगिन</p>
+                <h1 id="loginTitle" data-i18n="auth_log_title">Farmer Login</h1>
+                <p id="loginSubtitle" data-i18n="auth_log_subtitle">Login to Dashboard</p>
             </div>
 
-            <form id="loginForm" class="auth-form">
+            <form id="loginForm" class="auth-form" autocomplete="off">
 
                 <div class="input-group">
-                    <label for="loginUsername" id="labelUsername">Username / பயனர் பெயர்</label>
+                    <label for="loginUsername" id="labelUsername" data-i18n="auth_lbl_username">Username</label>
                     <input type="text" id="loginUsername" name="username" placeholder="Enter your registered username"
-                        required>
+                        autocomplete="off" required>
                 </div>
 
                 <div class="input-group">
-                    <label for="loginPassword" id="labelPassword">Password / கடவுச்சொல்</label>
-                    <input type="password" id="loginPassword" name="password" placeholder="Enter your password"
+                    <label for="farmer_secret_key_login" id="labelPassword"
+                        data-i18n="auth_lbl_password">Password</label>
+                    <input type="text" id="farmer_secret_key_login" name="farmer_secret_key_login"
+                        placeholder="Enter your password" style="-webkit-text-security: disc;" autocomplete="off"
                         required>
                 </div>
 
                 <div class="form-actions">
-                    <a href="#" class="forgot-password" id="forgotPassword">Forgot Password?</a>
+                    <a href="#" class="forgot-password" id="forgotPassword" data-i18n="auth_link_forgot">Forgot
+                        Password?</a>
                 </div>
 
                 <button type="submit" class="register-btn" id="loginBtn">
-                    <span>Login / உள்நுழைவு</span>
+                    <span data-i18n="auth_btn_login">Login</span>
                 </button>
 
                 <div class="auth-footer">
-                    <p id="registerPrompt">Don't have an account? <a href="index.html" class="register-link">Register
-                            Here</a></p>
+                    <p id="registerPrompt">
+                        <span data-i18n="auth_txt_no_account">Don't have an account?</span>
+                        <a href="index.html" class="register-link" data-i18n="auth_link_register">Register Here</a>
+                    </p>
                 </div>
             </form>
 
-            <div id="loginError" class="error-message hidden">
+            <div id="loginError" class="error-message hidden" data-i18n="auth_err_invalid">
                 Invalid Username or Password!
             </div>
         </div>
     </main>
 
+    <script src="translations.js"></script>
     <script src="script.js"></script>
 </body>
 

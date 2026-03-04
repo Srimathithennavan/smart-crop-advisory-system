@@ -87,7 +87,7 @@ model.compile(
 print("Starting training process...")
 
 # Train the custom layers for a few epochs
-EPOCHS = 1 
+EPOCHS = 10 
 
 history = model.fit(
     train_generator,

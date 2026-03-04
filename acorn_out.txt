@@ -1,0 +1,22 @@
+Syntax Error at 1426:0
+Unexpected token (1426:0)
+   1412: 
+   1413:             mod.classList.toggle('active');
+   1414: 
+   1415:             if (mod.classList.contains('active')) {
+   1416:                 setTimeout(() => {
+   1417:                     mod.scrollIntoView({ behavior: 'smooth', block: 'start' });
+   1418:                 }, 300);
+   1419:             }
+   1420:         });
+   1421:     });
+   1422: 
+   1423: } // End of initDashboardModules
+   1424: 
+   1425: // Initialize backend logout logic
+>> 1426: const logoutBtn = document.getElementById('logoutBtn');
+   1427: if (logoutBtn) {
+   1428:     logoutBtn.addEventListener('click', async () => {
+   1429:         const confirmLogout = confirm("Are you sure you want to securely logout?");
+   1430:         if (confirmLogout) {
+   1431:             try {
