@@ -34,4 +34,26 @@ To prevent false diagnoses, the system only shows results if the AI's confidence
 - Flask
 - NumPy
 
+## 🌍 Share with Others
+
+### 1. Local Network (Same WiFi)
+If you want to open the dashboard on **another laptop or mobile phone** in the same room:
+1. Connect both devices to the same WiFi.
+2. On the other device, open this link:
+   - **`http://172.16.194.77:5000`**
+
+### 2. Global Hosting (Anywhere in the world)
+To make this a real website that anyone can access, use **Render.com** (Free):
+1. **Push your code to GitHub**:
+   - `git add .`
+   - `git commit -m "Deployment ready"`
+   - `git push origin main`
+2. **Connect to Render**:
+   - Login to [Render.com](https://render.com) with GitHub.
+   - Create a **New Web Service**.
+   - Select your repo: `smart-crop-advisory-system`.
+   - Use these settings:
+     - **Build Command**: `pip install -r requirements.txt`
+     - **Start Command**: `gunicorn app:app`
+
 *Built by Antigravity for Dream Builders.*

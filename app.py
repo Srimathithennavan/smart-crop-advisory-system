@@ -447,5 +447,7 @@ def update_profile():
         return jsonify({"success": False, "message": str(e)}), 500
 
 if __name__ == '__main__':
-    print("Starting CropSmart Dashboard Server on http://localhost:5000")
-    app.run(debug=False, port=5000)
+    # Use environment port for production hosting (Render/Heroku)
+    port = int(os.environ.get("PORT", 5000))
+    print(f"Starting CropSmart Dashboard Server on port {port}")
+    app.run(host='0.0.0.0', port=port, debug=False)
